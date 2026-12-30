@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Millwright Apps</title>
-<meta name="description" content="Millwright Apps is a one-person app studio making solid, dependable tools, built with care. Makers of Trellis and Gable.">
+<meta name="description" content="Millwright Apps is a one-person app studio making solid, dependable tools, built with care. Makers of Gable weather and radar, Trellis, and Foundry, coming soon for Android.">
 <meta property="og:title" content="Millwright Apps">
-<meta property="og:description" content="Solid, dependable tools, built with care. Makers of Trellis and Gable.">
+<meta property="og:description" content="Solid, dependable tools, built with care. Makers of Gable, Trellis, and Foundry, coming soon.">
 <link rel="icon" type="image/png" href="assets/millwright-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,6 +141,34 @@
     background: linear-gradient(180deg, var(--gable-mid), var(--gable-deep)); }
   .gable-app .phones img { position: relative; }
 
+  /* Foundry teaser: Foundry's own slate, chalk and "now" yellow */
+  .foundry { --f-ground: #1F2C33; --f-raised: #2C3C45; --f-chalk: #EDF1EE; --f-mist: #AEBDC1; --f-now: #F0C35A; --f-now-ink: #2B2208;
+    background: var(--f-ground); color: var(--f-mist); padding: 88px 0; overflow: hidden; }
+  .foundry .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .foundry .brandrow { display: flex; align-items: center; gap: 14px; margin: 18px 0 12px; }
+  .foundry .brandrow svg { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+  .foundry .eyebrow { color: var(--f-now); }
+  .foundry h2 { color: var(--f-chalk); font-size: clamp(38px, 5.6vw, 60px); }
+  .foundry .tagline { font-family: "Fraunces", Georgia, serif; font-size: 23px; color: var(--f-chalk); margin: 0 0 18px; line-height: 1.3; }
+  .foundry .tagline em { font-style: italic; color: var(--f-now); }
+  .foundry p { margin: 0 0 14px; max-width: 30em; }
+  .foundry ul.points { margin: 0 0 22px; padding: 0; list-style: none; }
+  .foundry ul.points li { padding-left: 26px; position: relative; margin-bottom: 9px; }
+  .foundry ul.points li::before { content: ""; position: absolute; left: 3px; top: .55em; width: 11px; height: 6px; background: var(--f-chalk); }
+  .foundry ul.points li strong { color: var(--f-chalk); font-weight: 600; }
+  .foundry .soon { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--f-now-ink); background: var(--f-now); padding: 4px 14px; }
+  .foundry .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+  .btn.now { background: var(--f-now); color: var(--f-now-ink); }
+  .foundry .fine { font-size: 15px; color: var(--f-mist); }
+  .foundry .mock { justify-self: center; width: min(300px, 100%); }
+  .foundry .mock svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .45)); }
+
+  /* Trellis, now a smaller section further down */
+  .app.compact { padding: 64px 0; }
+  .app.compact .phones { min-height: 420px; }
+  .app.compact .phones img { width: min(210px, 44%); }
+
   /* About */
   .about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 0; }
   .about .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; }
@@ -166,7 +194,9 @@
   @media (max-width: 820px) {
     .top nav { display: none; }
     .hero { padding-top: 36px; }
-    .app, .about .grid { grid-template-columns: 1fr; gap: 36px; }
+    .app, .about .grid, .foundry .grid { grid-template-columns: 1fr; gap: 36px; }
+    .foundry { padding: 64px 0; }
+    .foundry .mock { width: min(240px, 70%); }
     .app { padding: 56px 0; }
     .app.flip .phones { order: 0; }
     .phones { min-height: 0; }
@@ -182,8 +212,9 @@
   <header class="top">
     <a class="brand" href="#"><img src="assets/millwright-mark.png" alt="">Millwright Apps</a>
     <nav>
-      <a href="#trellis">Trellis</a>
       <a href="#gable">Gable</a>
+      <a href="#foundry">Foundry</a>
+      <a href="#trellis">Trellis</a>
       <a href="#about">About</a>
       <a href="#support">Support</a>
     </nav>
@@ -194,8 +225,8 @@
     <h1>Solid, dependable tools, <em>built with care.</em></h1>
     <p class="lede">Millwright is a one-person app studio making everyday apps that do their job well, look after your data, and have a little character.</p>
     <div class="ctas">
-      <a class="btn" href="#trellis">Meet Trellis</a>
-      <a class="btn ghost" href="#gable">Meet Gable</a>
+      <a class="btn" href="#gable">Meet Gable</a>
+      <a class="btn ghost" href="#foundry">Foundry · coming soon</a>
     </div>
     <svg class="lattice" viewBox="0 0 240 22" aria-hidden="true">
       <line x1="0" y1="4" x2="240" y2="4"/><line x1="0" y1="18" x2="240" y2="18"/>
@@ -204,9 +235,91 @@
     </svg>
   </section>
 
-  <section class="app" id="trellis">
+
+  <section class="app gable-app" id="gable">
     <div>
-      <div class="eyebrow">Tasks, calendar and weather</div>
+      <div class="eyebrow">Weather and radar</div>
+      <div class="name"><img src="assets/gable-icon.png" alt="Gable app icon"><h2>Gable</h2></div>
+      <p class="tagline">The radar the pros use, free. With a little personality.</p>
+      <ul class="points">
+        <li>Station radar from NOAA's 143 NEXRAD sites, full screen, with lightning and storm reports</li>
+        <li>Official warnings for the U.S., Canada and 39 European countries, with quiet hours that never silence a tornado warning</li>
+        <li>Alerts on Android now get a nudge from Gable's server, so they arrive even while your phone sleeps</li>
+        <li>Forecasts from the National Weather Service, Environment Canada and Apple Weather</li>
+        <li>Spotter adds storm-relative velocity, storm tracks and live rain countdowns on your lock screen</li>
+      </ul>
+      <div class="actions">
+        <a class="btn gable" href="https://play.google.com/store/apps/details?id=com.millwright.gable">
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.2v13.6c0 .5.5.8 1 .5l11.3-6.8c.4-.3.4-.8 0-1.1L2 .6c-.5-.2-1 .1-1 .6z" fill="currentColor"/></svg>
+          Get it on Google Play
+        </a>
+        <a class="btn gable" href="https://testflight.apple.com/join/rJ8VDYVE">
+          <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 12.6h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          iPhone &amp; iPad beta
+        </a>
+        <a class="btn ghost" href="gable/index.html">Visit the Gable site →</a>
+        <a class="link" href="gable/privacy.html">Privacy policy</a>
+      </div>
+      <p class="platform">Free on Android · iPhone and iPad in beta · No ads, no account</p>
+    </div>
+    <a class="phones" href="gable/index.html" aria-label="Visit the Gable site">
+      <img src="assets/gable/radar.webp" width="628" height="1251" loading="lazy" alt="Gable station radar with showers over Chicago and Lake Michigan">
+      <img src="assets/gable/velocity.webp" width="628" height="1251" loading="lazy" alt="Velocity from the Chicago radar: green toward the radar, red away">
+    </a>
+  </section>
+</div>
+
+<section class="foundry" id="foundry">
+  <div class="wrap grid">
+    <div>
+      <span class="soon">Coming soon</span>
+      <div class="brandrow"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#1F2C33"/><rect width="108" height="108" fill="none" stroke="#3A4B55" stroke-width="3"/><path fill="#F0C35A" d="M38.7,34.7h34.7v13.3h-34.7z"/><path fill="#EDF1EE" d="M38.7,51.3h25.3v9.4h-13.3v14h-12z"/></svg><h2>Foundry</h2></div>
+      <div class="eyebrow">New from Millwright · A home screen for Android</div>
+      <p class="tagline" style="margin-top:12px">Your phone. Your space. <em>Built your way.</em></p>
+      <p>A launcher that knows what time it is: punctual, plain-spoken and calm. The time and what's next, then your apps, in the order you need them.</p>
+      <ul class="points">
+        <li><strong>Three modes, one tap apart.</strong> Everyday for your apps and widgets, Dashboard for the day at a glance, Focus for just the essentials.</li>
+        <li><strong>Layout Studio.</strong> Move, resize and arrange everything, with undo, and nothing lost when you change the grid.</li>
+        <li><strong>Gable built in, if you want it.</strong> Weather, rain timing and official warnings right on your home screen.</li>
+        <li><strong>No ads, no account, no internet access.</strong> Foundry can't send anything about you anywhere.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn now" href="mailto:jlamp606@gmail.com?subject=Tell%20me%20when%20Foundry%20is%20ready">Tell me when it's ready</a>
+        <span class="fine">One email when it launches. That's it.</span>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <svg viewBox="0 0 300 600" font-family="Archivo, Inter, -apple-system, sans-serif">
+        <rect x="6" y="6" width="288" height="588" rx="42" fill="#0F171B" stroke="#3A4B55" stroke-width="2"/>
+        <rect x="18" y="18" width="264" height="564" rx="32" fill="#1F2C33"/>
+        <text x="40" y="116" font-size="70" font-weight="600" fill="#EDF1EE">9:41</text>
+        <text x="42" y="146" font-size="15" fill="#AEBDC1">Tuesday, March 3</text>
+        <rect x="18" y="172" width="264" height="44" fill="#F0C35A"/>
+        <text x="40" y="200" font-size="15" font-weight="600" fill="#2B2208">Now</text>
+        <text x="260" y="200" font-size="15" font-weight="600" fill="#2B2208" text-anchor="end">58° · Cloudy</text>
+        <g font-size="15">
+          <text x="40" y="246" fill="#EDF1EE">10:20 AM</text><text x="260" y="246" fill="#EDF1EE" text-anchor="end">Rain starts</text>
+          <text x="40" y="278" fill="#C5D1D4">This afternoon</text><text x="260" y="278" fill="#C5D1D4" text-anchor="end">High 63°</text>
+          <text x="40" y="310" fill="#8FA0A6">Tomorrow</text><text x="260" y="310" fill="#8FA0A6" text-anchor="end">41° / 30°</text>
+        </g>
+        <line x1="40" y1="334" x2="260" y2="334" stroke="#2C3C45" stroke-width="2"/>
+        <g fill="#2C3C45">
+          <rect x="44" y="360" width="50" height="50" rx="14"/><rect x="108" y="360" width="50" height="50" rx="14"/><rect x="172" y="360" width="50" height="50" rx="14"/>
+          <rect x="44" y="424" width="50" height="50" rx="14"/><rect x="108" y="424" width="50" height="50" rx="14"/><rect x="172" y="424" width="50" height="50" rx="14"/>
+        </g>
+        <rect x="236" y="360" width="10" height="114" rx="5" fill="#2C3C45"/>
+        <rect x="236" y="392" width="10" height="20" rx="5" fill="#F0C35A"/>
+        <rect x="40" y="502" width="220" height="48" rx="24" fill="#2C3C45"/>
+        <text x="64" y="532" font-size="15" fill="#AEBDC1">Search apps</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="app compact" id="trellis">
+    <div>
+      <div class="eyebrow">Also from Millwright · Tasks, calendar and weather</div>
       <div class="name"><img src="assets/trellis-icon.png" alt="Trellis app icon"><h2>Trellis</h2></div>
       <p class="tagline">A planner with a garden that grows as you get things done.</p>
       <ul class="points">
@@ -232,37 +345,6 @@
       <img src="assets/trellis/garden.webp" width="628" height="1235" loading="lazy" alt="The Trellis garden: a month of days, each finished day with its own flower">
     </div>
   </section>
-
-  <section class="app flip gable-app" id="gable">
-    <div>
-      <div class="eyebrow">Weather and radar</div>
-      <div class="name"><img src="assets/gable-icon.png" alt="Gable app icon"><h2>Gable</h2></div>
-      <p class="tagline">The radar the pros use, free. With a little personality.</p>
-      <ul class="points">
-        <li>Now on iPhone and iPad, with Apple Weather as a forecast source</li>
-        <li>High-resolution radar from NOAA's 143 NEXRAD stations</li>
-        <li>Forecasts written by your local National Weather Service office</li>
-        <li>Severe weather alerts and a hurricane tracker, always free</li>
-      </ul>
-      <div class="actions">
-        <a class="btn gable" href="https://play.google.com/store/apps/details?id=com.millwright.gable">
-          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.2v13.6c0 .5.5.8 1 .5l11.3-6.8c.4-.3.4-.8 0-1.1L2 .6c-.5-.2-1 .1-1 .6z" fill="currentColor"/></svg>
-          Get it on Google Play
-        </a>
-        <a class="btn gable" href="https://testflight.apple.com/join/rJ8VDYVE">
-          <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 12.6h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          iPhone &amp; iPad beta
-        </a>
-        <a class="btn ghost" href="gable/index.html">Visit the Gable site →</a>
-        <a class="link" href="gable/privacy.html">Privacy policy</a>
-      </div>
-      <p class="platform">Android · iPhone and iPad in beta, coming soon to the App Store · No ads</p>
-    </div>
-    <a class="phones" href="gable/index.html" aria-label="Visit the Gable site">
-      <img src="assets/gable/forecast.webp" width="628" height="1251" loading="lazy" alt="Gable's forecast for Chicago: 69 degrees and overcast, with a quip about the clouds">
-      <img src="assets/gable/radar.webp" width="628" height="1251" loading="lazy" alt="Gable station radar with showers over Chicago and Lake Michigan">
-    </a>
-  </section>
 </div>
 
 <section class="about" id="about">
@@ -276,7 +358,7 @@
     <ol>
       <li><h3>Made to be used every day</h3><p>Apps you open without thinking, because they're quick, clear and do what they say.</p></li>
       <li><h3>Your data, handled honestly</h3><p>Only what each feature needs, explained in plain language in each app's privacy policy.</p></li>
-      <li><h3>A little character</h3><p>A garden that grows with your to-do list. A weather app with opinions. Useful doesn't have to be dull.</p></li>
+      <li><h3>A little character</h3><p>A weather app with opinions. A garden that grows with your to-do list. Useful doesn't have to be dull.</p></li>
     </ol>
   </div>
 </section>
@@ -285,7 +367,7 @@
   <div class="wrap">
     <div class="eyebrow">Support</div>
     <h2>Questions, ideas, or just want to say hi?</h2>
-    <p>Every email gets read by the person who built the app. And if Trellis or Gable has made your day a little better, a coffee keeps the work going.</p>
+    <p>Every email gets read by the person who built the app. And if Gable or Trellis has made your day a little better, a coffee keeps the work going.</p>
     <div class="ctas">
       <a class="btn" href="mailto:jlamp606@gmail.com">Email jlamp606@gmail.com</a>
       <a class="btn ghost" href="https://buymeacoffee.com/millwrightapps">Buy me a coffee ☕</a>
@@ -297,9 +379,9 @@
   <div class="wrap">
     <span>© 2026 Millwright Apps</span>
     <nav>
-      <a href="privacy.html">Trellis Privacy Policy</a>
       <a href="gable/index.html">Gable</a>
       <a href="gable/privacy.html">Gable Privacy Policy</a>
+      <a href="privacy.html">Trellis Privacy Policy</a>
     </nav>
   </div>
 </footer>
