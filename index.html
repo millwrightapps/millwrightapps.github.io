@@ -141,6 +141,14 @@
     background: linear-gradient(180deg, var(--gable-mid), var(--gable-deep)); }
   .gable-app .phones img { position: relative; }
 
+  /* The newest Gable feature, called out above the list */
+  .newfeature { display: flex; gap: 14px; align-items: center; text-decoration: none; color: #C9D2EC; margin: 4px 0 20px;
+    background: linear-gradient(135deg, #0B1230, #141D45); border-radius: 16px; padding: 10px 16px 10px 10px; font-size: 16px; line-height: 1.45; }
+  .newfeature img { width: 64px; height: 64px; object-fit: cover; object-position: 50% 74%; border-radius: 12px; flex: none; }
+  .newfeature b { color: #F6C26B; }
+  .newfeature u { color: #9EF2E3; text-underline-offset: 3px; }
+  .newfeature:hover { filter: brightness(1.1); }
+
   /* Foundry teaser: Foundry's own slate, chalk and "now" yellow */
   .foundry { --f-ground: #1F2C33; --f-raised: #2C3C45; --f-chalk: #EDF1EE; --f-mist: #AEBDC1; --f-now: #F0C35A; --f-now-ink: #2B2208;
     background: var(--f-ground); color: var(--f-mist); padding: 88px 0; overflow: hidden; }
@@ -238,9 +246,13 @@
 
   <section class="app gable-app" id="gable">
     <div>
-      <div class="eyebrow">Weather and radar</div>
+      <div class="eyebrow">Weather, radar and now the night sky</div>
       <div class="name"><img src="assets/gable-icon.png" alt="Gable app icon"><h2>Gable</h2></div>
       <p class="tagline">The radar the pros use, free. With a little personality.</p>
+      <a class="newfeature" href="gable/index.html#stargazing">
+        <img src="assets/gable/stargazing.webp" width="628" height="844" alt="">
+        <span><b>New: stargazing.</b> Know when tonight is clear and dark enough to look up, see tonight's sky chart, and point your phone at the sky to name the stars and planets. <u>See it →</u></span>
+      </a>
       <ul class="points">
         <li>Station radar from NOAA's 143 NEXRAD sites, full screen, with lightning and storm reports</li>
         <li>Official warnings for the U.S., Canada and 39 European countries, with quiet hours that never silence a tornado warning</li>

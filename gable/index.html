@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gable — weather and radar with a little personality</title>
-<meta name="description" content="Gable is a weather app for Android, iPhone and iPad with free high-resolution NOAA radar, official warnings for the U.S., Canada and Europe, forecasts from local forecasters, and a little personality.">
+<meta name="description" content="Gable is a weather app for Android, iPhone and iPad with free high-resolution NOAA radar, official warnings for the U.S., Canada and Europe, forecasts from local forecasters, stargazing, and a little personality.">
 <meta property="og:title" content="Gable — weather and radar with a little personality">
 <meta property="og:description" content="Free high-resolution NOAA radar, forecasts from your local National Weather Service office, and alerts that never go quiet when it matters.">
 <meta property="og:image" content="https://millwrightapps.com/assets/gable-radar.jpg">
@@ -108,6 +108,39 @@
   .hero-phone { justify-self: center; width: min(320px, 100%); margin-bottom: -120px; position: relative;
     filter: drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
 
+  /* "New" pill in the hero */
+  .newpill { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 18px;
+    font-size: 14px; color: var(--hero-ink); background: rgba(158, 242, 227, .1); box-shadow: inset 0 0 0 1px rgba(158, 242, 227, .35);
+    border-radius: 999px; padding: 5px 14px 5px 5px; }
+  .newpill b { font-family: "Space Grotesk", sans-serif; font-size: 12px; letter-spacing: .08em; background: var(--sun); color: #2B2208;
+    border-radius: 999px; padding: 3px 10px; }
+  .newpill:hover { box-shadow: inset 0 0 0 1px var(--mint); }
+
+  /* Stargazing: the newest feature, on its own night-sky band */
+  .night { position: relative; overflow: hidden; color: #B9C4E0; padding: 96px 0;
+    background: radial-gradient(ellipse 60% 50% at 80% 0%, rgba(98, 116, 190, .35), transparent 70%),
+      linear-gradient(180deg, #0B1230, #070B1E); }
+  .night::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7;
+    background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 62%, #dfe6ff, transparent),
+      radial-gradient(1.4px 1.4px at 47% 12%, #fff, transparent), radial-gradient(1px 1px at 66% 44%, #dfe6ff, transparent),
+      radial-gradient(1.2px 1.2px at 84% 70%, #fff, transparent), radial-gradient(1px 1px at 92% 22%, #dfe6ff, transparent),
+      radial-gradient(1px 1px at 6% 86%, #fff, transparent), radial-gradient(1.3px 1.3px at 38% 90%, #f6e7c4, transparent); }
+  .night .wrap { position: relative; }
+  .night .eyebrow { color: var(--sun); }
+  .night h2 { color: #F1F4FF; font-size: clamp(34px, 5vw, 54px); margin: 10px 0 16px; }
+  .night h2 em { font-style: normal; color: var(--mint); }
+  .night h2 em.sun { color: var(--sun); }
+  .night p { margin: 0 0 12px; max-width: 30em; }
+  .night .row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .night .row + .row { margin-top: 88px; }
+  .night .row.flip .media { order: -1; }
+  .night .media { justify-self: center; width: min(340px, 100%); border-radius: 28px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(185, 196, 224, .18), 0 30px 70px rgba(0, 0, 0, .55); }
+  .night .media img, .night .media video { display: block; width: 100%; height: auto; }
+  .night ul { margin: 6px 0 16px; padding-left: 20px; }
+  .night li { margin-bottom: 6px; }
+  .night .tag { color: var(--sun); border-color: rgba(246, 194, 107, .45); }
+
   /* Proof row */
   .proof { background: var(--surface); border-bottom: 1px solid var(--border); padding: 150px 0 36px; }
   .proof ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -164,7 +197,12 @@
 
   @media (max-width: 820px) {
     .navlinks a:not(.play) { display: none; }
-    .hero-grid, .feature, .spotter { grid-template-columns: 1fr; }
+    .hero-grid, .feature, .spotter, .night .row { grid-template-columns: 1fr; }
+    .night { padding: 64px 0; }
+    .night .row { gap: 32px; }
+    .night .row + .row { margin-top: 64px; }
+    .night .row.flip .media { order: 0; }
+    .night .media { width: min(300px, 86%); }
     .hero-grid { gap: 8px; padding-top: 24px; }
     .hero .ctas { padding-bottom: 40px; }
     .hero-phone { width: min(260px, 80%); }
@@ -185,6 +223,7 @@
     <nav>
       <a class="brand" href="#top"><img src="../assets/gable-icon.png" width="36" height="36" alt="">Gable</a>
       <div class="navlinks">
+        <a href="#stargazing"><span>New</span>Stargazing</a>
         <a href="#radar"><span>01</span>Radar</a>
         <a href="#forecasts"><span>02</span>Forecasts</a>
         <a href="#spotter"><span>03</span>Spotter</a>
@@ -193,6 +232,7 @@
     </nav>
     <div class="hero-grid" id="top">
       <div>
+        <a class="newpill" href="#stargazing"><b>NEW</b>Stargazing: know when to look up →</a>
         <h1>The radar the pros use. <em>Free.</em></h1>
         <p class="lede">High-resolution NOAA radar, forecasts written by your local National Weather Service office, and alerts that never go quiet when it matters. With a little personality.</p>
         <div class="ctas">
@@ -219,6 +259,38 @@
       <li><strong>Warnings in 41 countries</strong><span>Official alerts for the U.S., Canada and 39 European countries</span></li>
       <li><strong>Always free</strong><span>Warnings, alerts and station radar never sit behind a paywall</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="night" id="stargazing">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <div class="eyebrow">NEW · STARGAZING</div>
+        <h2>Know when <em>to look up.</em></h2>
+        <p>Gable now tells you whether tonight is worth heading outside, and why: "Clear enough, but a bright moon hides the fainter stars. Best before dawn."</p>
+        <ul>
+          <li>How cloudy it will be, hour by hour through the night</li>
+          <li>When it gets properly dark, and how bright the Moon is and when it sets</li>
+          <li>Meteor showers near their peak, and how strong they'll be</li>
+          <li>A sky chart for your place with tonight's stars, planets and constellations</li>
+        </ul>
+      </div>
+      <figure class="media" style="margin:0"><img src="../assets/gable/stargazing.webp" width="628" height="844" alt="Gable's Stargazing card for Atlanta: good tonight, dark from 6:32 PM to 6:41 AM, the Moon 94% lit and setting at 6:12 AM, the Ursid meteors near their peak, and a sky chart showing Venus, Mars, Jupiter and the constellations"></figure>
+    </div>
+    <div class="row flip">
+      <div>
+        <div class="eyebrow">POINT YOUR PHONE AT THE SKY</div>
+        <h2>See which stars <em class="sun">you're looking at.</em></h2>
+        <p>Hold your phone up and Gable names the stars, planets and constellations in front of you, as you move. Tap the Moon, Saturn or Venus and it shows you which way to turn.</p>
+        <p>Red light mode keeps your eyes used to the dark.</p>
+        <span class="tag">With Gable Spotter</span>
+      </div>
+      <figure class="media" style="margin:0">
+        <video src="../assets/gable/sky-pointer.mp4" poster="../assets/gable/sky-pointer-poster.webp" width="540" height="700"
+          autoplay muted loop playsinline preload="metadata" aria-label="Gable's sky view following the phone across the sky over Atlanta, from Saturn in the southwest to the Moon, Orion and Sirius in the southeast"></video>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -301,6 +373,7 @@
     </div>
     <ul>
       <li>Velocity, storm-relative velocity, dual-pol, hail and every station product</li>
+      <li>Point your phone at the sky to name the stars and planets you see</li>
       <li>Storm tracks with rotation and tornado signatures</li>
       <li>Live rain and storm countdowns on your lock screen</li>
       <li>Custom alerts, storm alerts and high-water alerts for your creek</li>
